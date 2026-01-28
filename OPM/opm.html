@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Asylum Seeker Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 800px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .section {
+      margin-top: 20px;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+    .submit-btn {
+      margin-top: 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .submit-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Government of Uganda - Asylum Seeker Registration</h2>
+
+<form id="asylumForm">
+  <div class="section">
+    <label>Registration Date</label>
+    <input type="date" name="reg_date" required>
+
+    <label>Arrival Date</label>
+    <input type="date" name="arrival_date" required>
+
+    <label>Full Name</label>
+    <input type="text" name="full_name" required>
+
+    <label>Other Names Used</label>
+    <input type="text" name="other_names">
+
+    <label>Present Address / Tel No.</label>
+    <input type="text" name="address">
+
+    <label>Father's Name</label>
+    <input type="text" name="father_name">
+
+    <label>Mother's Name</label>
+    <input type="text" name="mother_name">
+
+    <label>Sex</label>
+    <select name="sex">
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label>Nationality</label>
+    <input type="text" name="nationality">
+
+    <label>Date of Birth</label>
+    <input type="date" name="dob">
+
+    <label>Profession</label>
+    <input type="text" name="profession">
+
+    <label>Marital Status</label>
+    <select name="marital_status">
+      <option value="Single">Single</option>
+      <option value="Married">Married</option>
+    </select>
+
+    <label>Religion</label>
+    <input type="text" name="religion">
+
+    <label>Ethnicity</label>
+    <input type="text" name="ethnicity">
+
+    <label>Last Residence in Home Country</label>
+    <input type="text" name="last_residence">
+
+    <label>Languages Spoken</label>
+    <input type="text" name="languages">
+
+    <label>Physical Description</label>
+    <textarea name="description"></textarea>
+
+    <label>Countries Visited</label>
+    <input type="text" name="countries_visited">
+
+    <label>Associates</label>
+    <input type="text" name="associates">
+  </div>
+
+  <div class="section">
+    <h3>Family Members Accompanying</h3>
+    <label>Full Name</label>
+    <input type="text" name="family_name">
+
+    <label>Sex</label>
+    <select name="family_sex">
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label>Relationship to Applicant</label>
+    <input type="text" name="relationship">
+
+    <label>Country of Origin</label>
+    <input type="text" name="coo">
+
+    <label>Date of Birth</label>
+    <input type="date" name="family_dob">
+  </div>
+
+  <button type="submit" class="submit-btn">Submit</button>
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  document.getElementById("asylumForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    // Collect form data
+    const fullName = document.querySelector("[name='full_name']").value;
+    const regDate = document.querySelector("[name='reg_date']").value;
+    const arrivalDate = document.querySelector("[name='arrival_date']").value;
+    const nationality = document.querySelector("[name='nationality']").value;
+
+    // Add content to PDF
+    doc.text("Government of Uganda - Asylum Seeker Registration", 20, 20);
+    doc.text(`Full Name: ${fullName}`, 20, 40);
+    doc.text(`Registration Date: ${regDate}`, 20, 50);
+    doc.text(`Arrival Date: ${arrivalDate}`, 20, 60);
+    doc.text(`Nationality: ${nationality}`, 20, 70);
+
+    // Save PDF with applicant’s name
+    doc.save(`${fullName}_registration.pdf`);
+  });
+</script>
+
+</body>
+</html>
